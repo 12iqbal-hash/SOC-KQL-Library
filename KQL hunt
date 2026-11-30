@@ -1,0 +1,20 @@
+DeviceFileEvents
+| where Timestamp > ago(14d)
+| where DeviceName in~ ("<device1>", "<device2>")
+| where FolderPath has_any ("wp-content", "wp-includes", "wp-admin") or FileName =~ "wp-config.php"
+| summarize FileCount = count(), SamplePaths = make_set(FolderPath, 5) by DeviceName
+
+
+DeviceNetworkEvents
+| where Timestamp > ago(14d)
+| where InitiatingProcessFileName has_any ("php", "php-fpm", "httpd", "apache2", "nginx", "w3wp.exe")
+| project Timestamp, DeviceName, InitiatingProcessFileName, RemoteIP, RemoteUrl, RemotePort, ActionType
+| sort by Timestamp desc
+
+DeviceFileEvents
+| where Timestamp > ago(14d)
+| where DeviceName in~ ("<device1>", "<device2>")
+| where FolderPath has_any ("wp-content", "wp-includes", "wp-admin") or FileName =~ "wp-config.php"
+| summarize FileCount = count(), SamplePaths = make_set(FolderPath, 5) by DeviceName
+
+
